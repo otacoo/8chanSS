@@ -389,9 +389,11 @@
         { key: "restoreFavoriteBoards", label: "Restore Favorite Boards", type: "button" }
       ]
     },
-    { page: "ss-shortcuts", title: "Shortcuts", options: [
-      { key: "enableShortcuts", label: "Enable Keyboard Shortcuts" }
-    ] }
+    {
+      page: "ss-shortcuts", title: "Shortcuts", options: [
+        { key: "enableShortcuts", label: "Enable Keyboard Shortcuts" }
+      ]
+    }
   ];
 
   var ssSettings = Object.assign({}, SS_DEFAULTS);
@@ -485,6 +487,8 @@
 
   /* ================= SECTION: Features ================= */
 
+  /* ================= Feature: Catalog Links ================= */
+
   var catalogObserver = null;
   var debouncedCatalogApply = null;
 
@@ -535,6 +539,8 @@
       delete link.dataset.ssCatalog;
     }
   }
+
+  /* ================= Feature: Custom Favicon ================= */
 
   var FAVICON_STYLES = ["default", "eight", "eight_dark", "pixel", "pixel_alt"];
   var FAVICON_DATA = {
@@ -589,6 +595,8 @@
     link.href = faviconOriginalHref || "/favicon.ico";
     document.head.appendChild(link);
   }
+
+  /* ================= SECTION: Feature Helpers ================= */
 
   var SUB_APPLY = {
     faviconStyle: "customFavicon",
@@ -661,6 +669,8 @@
     });
     return true;
   }
+
+  /* ================= Feature: Spoilers ================= */
 
   var spoilerObserver = null;
   var mediaViewerObserver = null;
@@ -781,6 +791,8 @@
     }
   }
 
+  /* ================= Feature: Media Viewer ================= */
+
   function positionMediaViewer(viewer) {
     var style = ssSettings.viewerStyle;
     var viewers = viewer ? [viewer] : document.querySelectorAll(".mediaViewer");
@@ -817,7 +829,8 @@
     return typeof t === "number" ? t : null;
   }
 
-  // Feature: Image Hover
+  /* ================= Feature: Image Hover ================= */
+
   var MEDIA_MAX_WIDTH = "90vw";
   var MEDIA_OPACITY_LOADING = "0";
   var MEDIA_OPACITY_LOADED = "1";
@@ -1381,6 +1394,8 @@
     }
   }
 
+  /* ================= Feature: Catalog Filters ================= */
+
   var catalogFilterObserver = null;
   var debouncedCatalogFilterApply = null;
 
@@ -1444,6 +1459,8 @@
     }
   }
 
+  /* ================= Feature: Last Fifty ================= */
+
   var lastFiftyObserver = null;
   var debouncedLastFifty = null;
 
@@ -1475,6 +1492,8 @@
       }
     }
   }
+
+  /* ================= Feature: Catalog New Tab ================= */
 
   var catalogNewTabWired = false;
   var catalogNewTabDiv = null;
@@ -1515,6 +1534,8 @@
       links[i].removeAttribute("rel");
     }
   }
+
+  /* ================= Feature: Filename Truncation ================= */
 
   var truncObserver = null;
   var truncWired = false;
@@ -1572,6 +1593,8 @@
     }
   }
 
+  /* ================= Feature: Auto-hide Header ================= */
+
   var autoHideHeaderWired = false;
   var autoHideHeaderEl = null;
   var autoHideLastScrollY = 0;
@@ -1596,6 +1619,8 @@
       autoHideTicking = true;
     }
   }
+
+  /* ================= Feature: Scroll Position and Unread Line ================= */
 
   var SCROLL_POSITIONS_KEY = "8chanSS_scrollPositions";
   var UNREAD_LINE_ID = "unread-line";
@@ -1721,6 +1746,8 @@
   function onBeforeUnloadSave() {
     saveScrollPositionNow();
   }
+
+  /* ================= Feature: Unread Counter and Last Read ================= */
 
   var LAST_READ_KEY = "8chanSS_lastRead";
   var unreadPosts = null;
@@ -1872,6 +1899,8 @@
     unreadShown = Infinity;
   }
 
+  /* ================= Feature: APNG ================= */
+
   var apngObserver = null;
 
   function isAPNGFile(mime, src) {
@@ -1962,6 +1991,8 @@
     }
   }
 
+  /* ================= Feature: New ID Highlighting ================= */
+
   var highlightIdsObserver = null;
   var debouncedHighlightIds = null;
   var idCountApplied = false;
@@ -2021,6 +2052,8 @@
       spans[i].removeAttribute("title");
     }
   }
+
+  /* ================= Feature: Enhanced Links ================= */
 
   var enhancedLinksWired = false;
 
@@ -3281,6 +3314,8 @@
     enhanceLinksObserver.observe(document.body, { childList: true, subtree: true });
   }
 
+  /* ================= Feature: Sauce Links ================= */
+
   var sauceLinksWired = false;
 
   function initSauceLinks() {
@@ -3453,6 +3488,8 @@
     });
     sauceBodyObserver.observe(document.body, { childList: true, subtree: true });
   }
+
+  /* ================= Feature: Gallery ================= */
 
   var galleryWired = false;
   var galleryOverlay = null;
@@ -3735,10 +3772,14 @@
     galleryEls.mediaWrap.textContent = "";
   }
 
+  /* ================= Feature: Misc Fixes ================= */
+
   function applyMiscFixes() {
     var captchaInput = document.getElementById("QRfieldCaptcha");
     if (captchaInput) captchaInput.autocomplete = "off";
   }
+
+  /* ================= Feature: Comment Drafts ================= */
 
   var COMMENT_DRAFT_PREFIX = "8chanSS_rememberComment:";
   var COMMENT_DRAFT_EXPIRY = 24 * 60 * 60 * 1000;
@@ -3849,6 +3890,8 @@
     if (missing && (attempt || 0) < 20) setTimeout(function () { bindCommentDraft((attempt || 0) + 1); }, 250);
   }
 
+  /* ================= Feature: Quote Threading ================= */
+
   var quoteThreadingObserver = null;
   var quoteThreadingShortcutWired = false;
 
@@ -3953,6 +3996,8 @@
     quoteThreadingObserver.observe(root, { childList: true, subtree: true });
   }
 
+  /* ================= Feature: Hash Navigation ================= */
+
   var HASH_NAV_LINKS = ".divMessage a.quoteLink, .panelBackLinks a.backLink";
   var hashNavObserver = null;
   var hashNavWired = false;
@@ -4019,6 +4064,8 @@
     }
   }
 
+  /* ================= SECTION: Feature Toggles ================= */
+
   var Features = {
     // Feature: Catalog Links
     catalogLinks: function (on) {
@@ -4042,7 +4089,8 @@
     customFavicon: function () {
       updateFaviconState();
     },
-    // Feature: Mascots
+    /* ================= Feature: Mascots ================= */
+
     enableMascots: function (on) {
       var old = document.querySelector(".chSS-mascot");
       if (old) old.remove();
@@ -4070,7 +4118,8 @@
       img.style.maxWidth = ssSettings.enableSidebar ? "312px" : "70vh";
       document.body.appendChild(img);
     },
-    // Feature: Hide Announcement
+    /* ================= Feature: Hide Announcement ================= */
+
     hideAnnouncement: function (on) {
       var root = document.documentElement;
       if (!on) {
@@ -4099,18 +4148,21 @@
         saveSetting("announceHash");
       }
     },
-    // Feature: Hide Posting Form
+    /* ================= Feature: Hide Posting Form ================= */
+
     hidePostingForm: function (on) {
       rootToggle("hide-posting-form", on);
       rootToggle("show-catalog-form", ssSettings.showCatalogForm);
     },
-    // Feature: Sidebar
+    /* ================= Feature: Sidebar ================= */
+
     enableSidebar: function (on) {
       var left = !!ssSettings.leftSidebar;
       rootToggle("ss-sidebar", on && !left);
       rootToggle("ss-leftsidebar", on && left);
     },
-    // Feature: Sticky Quick Reply
+    /* ================= Feature: Sticky Quick Reply ================= */
+
     enableStickyQR: function (on) {
       rootToggle("sticky-qr", on);
       if (!on) return;
@@ -4318,7 +4370,8 @@
       if (on) startUnreadCounter();
       else stopUnreadCounter();
     },
-    // Feature: Scroll Arrows
+    /* ================= Feature: Scroll Arrows ================= */
+
     scrollArrows: function (on) {
       var el = document.getElementById("ssScrollArrows");
       if (on && !el) {
@@ -4449,12 +4502,14 @@
       runAutoSave();
       autoSaveTimer = setInterval(runAutoSave, 60 * 60 * 1000);
     },
-    // Feature: Style scrollbars
+    /* ================= Feature: Style Scrollbars ================= */
+
     styleScrollbars: function (on) {
       rootToggle("ss-scrollbars", on);
       rootToggle("ss-thin-scrollbars", !!on && !!ssSettings.thinScrollbars);
     },
-    // Feature: Always show ID post count (native option)
+    /* ================= Feature: Always Show ID Count ================= */
+
     alwaysShowIdCount: function (on) {
       if (on) {
         setNativeIdCount(true);
@@ -4484,7 +4539,8 @@
       if (on) applyMiscFixes();
       wireWatchedCells();
     },
-    // Feature: Move file uploads below OP title
+    /* ================= Feature: Move Uploads ================= */
+
     moveUploads: function (on) {
       var innerOP = document.querySelector(".innerOP");
       if (!innerOP) return;
@@ -4560,6 +4616,8 @@
     }
   }
 
+  /* ================= SECTION: Class Toggles ================= */
+
   // Feature: Simple :root class toggles (one line each, no custom logic)
   var CLASS_TOGGLES = {
     bottomHeader: "ss-bottom-header",
@@ -4586,7 +4644,8 @@
     Features[key] = function (on) { rootToggle(CLASS_TOGGLES[key], on); };
   });
 
-  // Feature: Toasts
+  /* ================= Feature: Toasts ================= */
+
   var TOAST_COLORS = {
     black: "#222",
     orange: "#cc7a00",
@@ -4639,6 +4698,8 @@
     }, duration);
   }
 
+  /* ================= Feature: Update Check ================= */
+
   function checkUpdateNotif() {
     if (!ssSettings.updateNotif || ssSettings.ssVersion === VERSION) return;
     var firstInstall = !ssSettings.ssVersion;
@@ -4653,7 +4714,8 @@
     }
   }
 
-  // Feature: Keyboard Shortcuts
+  /* ================= Feature: Keyboard Shortcuts ================= */
+
   var BBCODE_TAGS = {
     s: ["[spoiler]", "[/spoiler]"],
     b: ["'''", "'''"],
@@ -4758,6 +4820,8 @@
     } catch (e) { }
   }
 
+  /* ================= Feature: Auto Watch Threads You Create ================= */
+
   var creationNoteWired = false;
   var CREATED_THREAD_KEY = "8chanSS_createdThread";
 
@@ -4799,6 +4863,8 @@
     } catch (e) { }
   }
 
+  /* ================= SECTION: Thread Watcher ================= */
+
   var watchedCellsObs = null;
   var watchedMenuObs = null;
   var watcherMenuWired = false;
@@ -4812,6 +4878,8 @@
   ];
 
   // pages come from /<board>/v2/catalog.json, one request per watched board per TTL, shared by tabs
+  /* ================= Feature: Watcher Page Numbers ================= */
+
   var WATCHER_PAGES_KEY = "8chanSS_watcherPages";
   var WATCHER_PAGES_TTL = 5 * 60 * 1000;
   var WATCHER_PAGES_RETRY = 60 * 1000;
@@ -4927,6 +4995,8 @@
     return text;
   }
 
+  /* ================= Feature: Watcher Auto-Remove ================= */
+
   function pruneDeadThreads() {
     var w = pageWindow();
     if (!w.watcher || !w.watcher.watchedData) return;
@@ -4942,6 +5012,8 @@
     w.watcher.saveWatchedData();
     w.watcher.updateUi();
   }
+
+  /* ================= SECTION: Watcher Menu ================= */
 
   function watcherMenuToggle(key) {
     var on = !ssSettings[key];
@@ -4985,6 +5057,8 @@
     });
     watcherMenuWired = true;
   }
+
+  /* ================= SECTION: Watcher Cells ================= */
 
   function wireWatchedMenuObs() {
     if (watchedMenuObs) return;
@@ -5193,7 +5267,9 @@
     });
   }
 
-  /* ================= SECTION: Native menu ================= */
+  /* ================= SECTION: Settings Menu ================= */
+
+  /* ================= Feature: Catalog Filter Box ================= */
 
   var ssMenuInjected = false;
   var filterBoxEl = null;
@@ -5282,6 +5358,8 @@
     return box;
   }
 
+  /* ================= Feature: Backups ================= */
+
   var AUTO_SAVE_KEY = "8chanSS_lastAutoSave";
   var AUTO_SAVE_INTERVAL = 24 * 60 * 60 * 1000;
   var autoSaveTimer = null;
@@ -5356,6 +5434,8 @@
     saveBackup("watchedData", true);
     saveBackup("navBoardData", true);
   }
+
+  /* ================= SECTION: Settings Controls ================= */
 
   var SS_BUTTONS = {
     saveMyPosts: function () {
@@ -5517,6 +5597,8 @@
     wrap.appendChild(table);
     return wrap;
   }
+
+  /* ================= SECTION: Settings Pages ================= */
 
   function buildSsPage(def) {
     var section = document.createElement("section");
