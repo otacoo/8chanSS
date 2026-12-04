@@ -591,20 +591,6 @@
   text-decoration: none;
 }
 
-#watchedMenu .watchedCell:has(.watchedNotificationYous:not(.hidden)) *,
-#watchedMenu .watchedCell:has(.watchedNotificationYous:not(.hidden)) .watchedCellAnchor::before {
-  color: var(--ss-you-color, #d33);
-}
-
-#watchedMenu .watchedNotificationYous,
-.watcherButton .watchedNotificationYous {
-  display: none;
-}
-
-.watcherButton:has(.watchedNotificationYous:not(.hidden)) {
-  color: var(--ss-you-color, #d33);
-}
-
 .markAllRead::before {
   content: "\e065";
 }
