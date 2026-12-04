@@ -591,8 +591,10 @@
   text-decoration: none;
 }
 
-#watchedMenu .watchedCell:has(.watchedNotificationYous:not(.hidden)) *,
-#watchedMenu .watchedCell:has(.watchedNotificationYous:not(.hidden)) .watchedCellAnchor::before {
+/* .ss-you-row is set by markYouRows(); ":has(...) *" restyles the whole page on every DOM change.
+   The class is doubled to keep the weight the :has() selector had. */
+#watchedMenu .watchedCell.ss-you-row.ss-you-row *,
+#watchedMenu .watchedCell.ss-you-row.ss-you-row .watchedCellAnchor::before {
   color: var(--ss-you-color, #d33);
 }
 

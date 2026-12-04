@@ -4994,6 +4994,36 @@
     watchedMenuObs.observe(menu, { attributes: true, attributeFilter: ["class"], subtree: true });
   }
 
+  // Red (You) rows: a class instead of ".watchedCell:has(...) *" in the stylesheet (see site.css)
+  var youRowsObs = null;
+  var youRowsMenu = null;
+  function markYouRows() {
+    var cells = document.querySelectorAll("#watchedMenu .watchedCell");
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].classList.toggle("ss-you-row", !!cells[i].querySelector(".watchedNotificationYous:not(.hidden)"));
+    }
+  }
+  function wireYouRows() {
+    var menu = document.getElementById("watchedMenu");
+    if (!menu || menu === youRowsMenu) return;
+    if (youRowsObs) youRowsObs.disconnect();
+    youRowsMenu = menu;
+    youRowsObs = new MutationObserver(markYouRows);
+    youRowsObs.observe(menu, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    markYouRows();
+  }
+  // an unpinned watcher is only built (inside #floatingMenus) when it is first opened
+  function initYouRows() {
+    wireYouRows();
+    var host = document.getElementById("floatingMenus");
+    if (!host && (youRowsMenu || !document.body)) return;
+    var obs = new MutationObserver(function () {
+      wireYouRows();
+      if (!host && youRowsMenu) obs.disconnect();
+    });
+    obs.observe(host || document.body, { childList: true, subtree: !host });
+  }
+
   function updateWatchedCells() {
     wireWatcherMenu();
     if (watchedCellsObs) wireWatchedMenuObs();
@@ -5722,6 +5752,7 @@
         }
       }
       injectPageCss();
+      initYouRows();
       var rootEl = document.documentElement;
       rootEl.classList.toggle("is-catalog", pageType.isCatalog);
       rootEl.classList.toggle("is-thread", pageType.isThread);
