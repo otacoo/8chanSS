@@ -1,3 +1,16 @@
+### v2.7.3
+*2026-12-11*
+
+Removed `:has` CSS rule that may be causing slowdowns (as in #21 by @Nostramadeus):
+- The Thread Watcher no longer colours (You) rows in red
+- The site's own (You) marker is shown again
+
+**Performance:**
+- Thread Watcher: less background work on every page change
+- Enhanced Links: new posts are only checked for supported links and the scan stops when the link options are off
+- Image Hover: turning it off stops any background work
+- Scroll position is saved when scrolling stops instead of constantly while scrolling
+
 ### v2.7.2
 *2026-11-18*
 
