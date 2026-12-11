@@ -1626,7 +1626,7 @@
   var UNREAD_LINE_ID = "unread-line";
   var SCROLL_MAX_THREADS = 200;
   var scrollSaveWired = false;
-  var scrollSaveThrottle = null;
+  var scrollSaveTimer = null;
   var scrollSaveLastY = 0;
   var scrollSaveData = null;
   var scrollSaveLoaded = false;
@@ -1733,14 +1733,14 @@
   }
 
   function onScrollSave() {
-    if (scrollSaveThrottle) return;
-    scrollSaveThrottle = setTimeout(function () {
-      scrollSaveThrottle = null;
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(function () {
+      scrollSaveTimer = null;
       var y = window.scrollY;
       if (y > scrollSaveLastY) saveScrollPositionNow();
       scrollSaveLastY = y;
       removeUnreadLineIfAtBottom();
-    }, 100);
+    }, 250);
   }
 
   function onBeforeUnloadSave() {
@@ -4345,6 +4345,7 @@
     enableScrollSave: function (on) {
       if (!pageType.isThread) return;
       if (!on) {
+        if (scrollSaveTimer) { clearTimeout(scrollSaveTimer); scrollSaveTimer = null; }
         if (scrollSaveWired) {
           window.removeEventListener("scroll", onScrollSave);
           window.removeEventListener("beforeunload", onBeforeUnloadSave);
