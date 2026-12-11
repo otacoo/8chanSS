@@ -251,12 +251,12 @@
         { key: "noPinInCatalog", label: "Don't pin in Catalog" },
         { key: "smallFont", label: "Smaller font" },
         { key: "expandTW", label: "Auto Expand Thread Watcher" },
-        { key: "watchOnCreate", label: "Auto Watch Threads You Create", title: "Adds a new thread you make to the Thread Watcher" },
+        { key: "watchOnCreate", label: "Auto Watch Threads You Create" },
         { head: "Catalog" },
         { key: "catalogImageHover", label: "Catalog Image Hover" },
         { key: "catalogNewTab", label: "Always Open Threads in New Tab" },
         { key: "lastFifty", label: "Show Last 50 Posts button" },
-        { key: "catalogFiltering", label: "Catalog Thread Hiding", title: "Hides threads matching your word/board filters" }
+        { key: "catalogFiltering", label: "Catalog Thread Filtering", title: "Filter threads matching a word" }
       ]
     },
     {
