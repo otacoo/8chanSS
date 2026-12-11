@@ -2076,6 +2076,7 @@
 
   function initEnhancedLinks() {
     if (enhancedLinksWired) return;
+    if (!ssSettings.showLinkIcons && !ssSettings.linkThumbnails && !ssSettings.linkEmbeds) return;
     var showIcons = !!ssSettings.showLinkIcons;
     var showThumbnails = !!ssSettings.linkThumbnails;
     var enableEmbeds = !!ssSettings.linkEmbeds;
@@ -3314,11 +3315,12 @@
     processLinks(document);
 
     var enhanceLinksObserver = new MutationObserver(function (mutations) {
+      if (!ssSettings.showLinkIcons && !ssSettings.linkThumbnails && !ssSettings.linkEmbeds) return;
       for (var i = 0; i < mutations.length; i++) {
         var added = mutations[i].addedNodes;
         for (var j = 0; j < added.length; j++) {
           var node = added[j];
-          if (node.nodeType !== 1 || !node.querySelector || !node.querySelector("a[href]")) continue;
+          if (node.nodeType !== 1 || !node.querySelector || !node.querySelector(CANDIDATE_LINKS)) continue;
           processLinks(node);
         }
       }
