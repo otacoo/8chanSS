@@ -5064,8 +5064,9 @@
     if (watchedMenuObs) return;
     var menu = document.getElementById("watchedMenu");
     if (!menu) return;
+    if (watchedCellsObs) { watchedCellsObs.disconnect(); watchedCellsObs = null; }
     watchedMenuObs = new MutationObserver(updateWatchedCells);
-    watchedMenuObs.observe(menu, { attributes: true, attributeFilter: ["class"], subtree: true });
+    watchedMenuObs.observe(menu, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   }
 
   function updateWatchedCells() {
@@ -5113,19 +5114,23 @@
       cell.classList.toggle("ss-current-thread", cell.dataset.boardUri === api.boardUri && cell.dataset.threadId === String(api.threadId));
       showWatcherPage(cell, a);
     }
+    if (watchedMenuObs) watchedMenuObs.takeRecords();
   }
 
   function wireWatchedCells() {
     updateWatchedCells();
     var needed = ssSettings.applyFixes || ssSettings.watcherBoards ||
       ssSettings.watcherPrune404 || ssSettings.watcherRefreshIcon || ssSettings.watcherPages;
-    // no live cell feature active -> don't burn cycles waking on every body mutation
+    // no live cell feature active -> don't watch the watcher menu
     if (needed) {
-      if (!watchedCellsObs && document.body) {
-        watchedCellsObs = new MutationObserver(updateWatchedCells);
-        watchedCellsObs.observe(document.body, { childList: true, subtree: true });
-      }
       wireWatchedMenuObs();
+      if (!watchedMenuObs && !watchedCellsObs) {
+        var host = document.getElementById("floatingMenus");
+        if (host) {
+          watchedCellsObs = new MutationObserver(updateWatchedCells);
+          watchedCellsObs.observe(host, { childList: true });
+        }
+      }
     } else {
       if (watchedCellsObs) { watchedCellsObs.disconnect(); watchedCellsObs = null; }
       if (watchedMenuObs) { watchedMenuObs.disconnect(); watchedMenuObs = null; }
