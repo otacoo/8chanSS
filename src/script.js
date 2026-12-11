@@ -1375,23 +1375,35 @@
 
   var hoverObserver = null;
 
-  function wireHoverOnce() {
-    if (hoverWired) return;
-    hoverWired = true;
-    cacheThumbMime();
-    attachThumbListeners();
-    getPreviewEl(false);
+  function onHoverMutations(mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var nodes = mutations[i].addedNodes;
+      for (var j = 0; j < nodes.length; j++) {
+        if (nodes[j].nodeType === 1) attachThumbListeners(nodes[j]);
+      }
+    }
+  }
+
+  function syncHoverObserver() {
+    if (!hoverWired) return;
+    if (!ssSettings.catalogImageHover && !ssSettings.threadImageHover) {
+      if (hoverObserver) { hoverObserver.disconnect(); hoverObserver = null; }
+      return;
+    }
     if (!hoverObserver) {
-      hoverObserver = new MutationObserver(function (mutations) {
-        for (var i = 0; i < mutations.length; i++) {
-          var nodes = mutations[i].addedNodes;
-          for (var j = 0; j < nodes.length; j++) {
-            if (nodes[j].nodeType === 1) attachThumbListeners(nodes[j]);
-          }
-        }
-      });
+      hoverObserver = new MutationObserver(onHoverMutations);
       hoverObserver.observe(document.body, { childList: true, subtree: true });
     }
+  }
+
+  function wireHoverOnce() {
+    if (!hoverWired) {
+      hoverWired = true;
+      cacheThumbMime();
+      attachThumbListeners();
+      getPreviewEl(false);
+    }
+    syncHoverObserver();
   }
 
   /* ================= Feature: Catalog Filters ================= */
@@ -4282,6 +4294,7 @@
         wireHoverOnce();
       } else {
         cleanupFloatingMedia();
+        syncHoverObserver();
       }
     },
     // Feature: Thread Image Hover
@@ -4294,6 +4307,7 @@
         wireHoverOnce();
       } else {
         cleanupFloatingMedia();
+        syncHoverObserver();
       }
     },
     // Feature: Last Fifty
