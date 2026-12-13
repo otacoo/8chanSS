@@ -272,6 +272,11 @@
   flex-wrap: wrap;
 }
 
+#sideCatalog {
+  position: absolute;
+  background: var(--background-gradient);
+}
+
 /* Textarea rows stack the label above the field */
 #settingsMenu label.ss-textarea-row {
   display: block;
@@ -593,39 +598,6 @@
 
 .markAllRead::before {
   content: "\e065";
-}
-
-/* --- Z-indexes --- */
-div.modalPanel {
-  z-index: 500;
-}
-
-#dynamicHeaderThread {
-  z-index: 400;
-}
-
-#quick-reply,
-#watchedMenu,
-.floatingList {
-  z-index: 401 !important;
-}
-
-.mediaViewer {
-  z-index: 402 !important;
-}
-
-#settingsMenu.floatingMenu {
-  z-index: 403 !important;
-}
-
-.quoteTooltip {
-  z-index: 404 !important;
-}
-
-#sideCatalog {
-  z-index: 300;
-  position: absolute;
-  background: var(--background-gradient);
 }
 
 /* --- Advanced Media Player positioning --- */
