@@ -1,3 +1,9 @@
+### v2.7.4
+*2026-12-13*
+
+- Removed forced z-indexes on most elements
+- Sticky QR will now adjust to bottom header option
+
 ### v2.7.3
 *2026-12-11*
 
