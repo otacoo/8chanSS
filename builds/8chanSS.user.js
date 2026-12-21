@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         8chanSS
-// @version      2.7.4
+// @version      2.8.0
 // @namespace    8chanss
 // @description  A userscript to add functionality to 8chan.
 // @author       otacoo
@@ -41,7 +41,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.7.4";
+  var VERSION = "2.8.0";
 
   var pageType = (function () {
     var path = (location.pathname || "").toLowerCase();
@@ -169,6 +169,7 @@
     backlinkIcons: false,
     applyFixes: true,
     moveUploads: true,
+    randomizeFilenames: false,
     enableStickyQR: false,
     fadeQuickReply: false,
     threadHideCloseBtn: false,
@@ -238,6 +239,7 @@
       page: "ss-general", title: "General", options: [
         { head: "Site" },
         { key: "rememberCommentDraft", label: "Remember Comment Draft", title: "Saves unsubmitted Quick Reply or Posting Form text and restores it, until the post is sent (drafts expire after 24 hours)" },
+        { key: "randomizeFilenames", label: "Randomize Filenames", title: "Give picked files a random filename before upload" },
         { key: "bottomHeader", label: "Bottom Header", title: "Move nav header to bottom of viewport" },
         { key: "autoHideHeaderScroll", label: "Auto-hide Header on Scroll" },
         {
@@ -3881,6 +3883,18 @@
     if (missing && (attempt || 0) < 20) setTimeout(function () { bindCommentDraft((attempt || 0) + 1); }, 250);
   }
 
+  var randomizeFilenamesWired = false;
+
+  function randomizeFileName(file, w) {
+    var dot = file.name.lastIndexOf(".");
+    var ext = dot === -1 ? "" : file.name.slice(dot);
+    var bytes = crypto.getRandomValues(new Uint8Array(32));
+    var hex = "";
+    for (var i = 0; i < bytes.length; i++) hex += (bytes[i] + 256).toString(16).slice(1);
+    var opts = w.JSON.parse(JSON.stringify({ type: file.type, lastModified: file.lastModified }));
+    return new w.File(w.Array.of(file), hex + ext, opts);
+  }
+
   var quoteThreadingObserver = null;
   var quoteThreadingShortcutWired = false;
 
@@ -4509,6 +4523,22 @@
     },
     rememberCommentDraft: function (on) {
       if (on) bindCommentDraft();
+    },
+    randomizeFilenames: function (on) {
+      if (!on || randomizeFilenamesWired) return;
+      var w = pageWindow();
+      var pc = w.postCommon;
+      if (!pc || typeof pc.addSelectedFile !== "function") return;
+      var orig = pc.addSelectedFile;
+      var wrapped = function (file) {
+        if (ssSettings.randomizeFilenames) file = randomizeFileName(file, w);
+        return orig.call(pc, file);
+      };
+      try {
+        if (typeof exportFunction === "function") exportFunction(wrapped, pc, { defineAs: "addSelectedFile" });
+        else pc.addSelectedFile = wrapped;
+        randomizeFilenamesWired = true;
+      } catch (e) { }
     },
     watchOnCreate: function (on) {
       if (!on) return;

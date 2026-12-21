@@ -1,3 +1,11 @@
+## v2.8.0
+*2026-12-21*
+
+**New option:** Randomize Filenames (General > Site)
+  - Enabling gives picked files a randomized 64-char filename before upload
+
+That's it. ᕕ( ᐛ )ᕗ
+
 ### v2.7.4
 *2026-12-13*
 
