@@ -1,3 +1,8 @@
+### v2.8.1
+*2026-12-30*
+
+- Fix for Oekaki images not being saveable with *Randomize Filenames* enabled
+
 ## v2.8.0
 *2026-12-21*
 

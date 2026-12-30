@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         8chanSS
-// @version      2.8.0
+// @version      2.8.1
 // @namespace    8chanss
 // @description  A userscript to add functionality to 8chan.
 // @author       otacoo
@@ -41,7 +41,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.8.0";
+  var VERSION = "2.8.1";
 
   var pageType = (function () {
     var path = (location.pathname || "").toLowerCase();
@@ -3886,8 +3886,13 @@
   var randomizeFilenamesWired = false;
 
   function randomizeFileName(file, w) {
-    var dot = file.name.lastIndexOf(".");
-    var ext = dot === -1 ? "" : file.name.slice(dot);
+    var name = file.name || "";
+    if (!name) {
+      try { if (file.wrappedJSObject) name = file.wrappedJSObject.name || ""; } catch (e) { }
+    }
+    if (!name && file.type) name = "." + file.type.split("/").pop();
+    var dot = name.lastIndexOf(".");
+    var ext = dot === -1 ? "" : name.slice(dot);
     var bytes = crypto.getRandomValues(new Uint8Array(32));
     var hex = "";
     for (var i = 0; i < bytes.length; i++) hex += (bytes[i] + 256).toString(16).slice(1);
