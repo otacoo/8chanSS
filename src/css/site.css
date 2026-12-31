@@ -490,6 +490,44 @@
   user-select: none;
 }
 
+/* --- Video thumbnail icon --- */
+:root.ss-video-thumbnail-icon a.imgLink[data-filemime^="video/"],
+:root.ss-video-thumbnail-icon a.linkThumb[data-filemime^="video/"] {
+  position: relative;
+  display: inline-block;
+}
+
+:root.ss-video-thumbnail-icon a.imgLink[data-filemime^="video/"]::before,
+:root.ss-video-thumbnail-icon a.linkThumb[data-filemime^="video/"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root.ss-video-thumbnail-icon a.imgLink[data-filemime^="video/"]::after,
+:root.ss-video-thumbnail-icon a.linkThumb[data-filemime^="video/"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-35%, -50%);
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent #fff;
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* --- Fit replies --- */
 :root.fit-replies :not(.hidden).innerPost {
   margin-left: 10px;
