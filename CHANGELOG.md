@@ -1,3 +1,12 @@
+## v2.9.0
+*2027-01-01*
+
+- **New option:** Show Video Icon on Thumbnails (General > Media)
+  - Will show an overlay over the thumbs for video files
+  - Can be disabled for the catalog
+
+- *Catalog Links* option will now also work for the links in the Boards list page
+
 ### v2.8.1
 *2026-12-30*
 
