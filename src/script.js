@@ -501,40 +501,36 @@
   var catalogObserver = null;
   var debouncedCatalogApply = null;
 
-  function isBoardIndexHref(href) {
-    if (!href || href.charAt(0) !== "/" || href.charAt(1) === "/") return false;
-    if (href.indexOf("/catalog.html") !== -1 || href.indexOf("/res/") !== -1) return false;
-    return /^\/[^/?#]+\/?(?:[?#]|$)/.test(href);
+  function boardCatalogHref(href) {
+    if (!href) return null;
+    var url;
+    try { url = new URL(href, location.href); } catch (e) { return null; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (url.pathname.indexOf("/catalog.html") !== -1 || url.pathname.indexOf("/res/") !== -1) return null;
+    if (!/^\/[^/]+\/?$/.test(url.pathname)) return null;
+    var path = url.pathname.replace(/\/?$/, "/catalog.html");
+    var relative = href.charAt(0) === "/" && href.charAt(1) !== "/";
+    return (relative ? "" : url.origin) + path + url.search + url.hash;
   }
 
   function rewriteHeaderLinks() {
     var newTab = !!ssSettings.catalogLinksNewTab;
-    var lists = [
-      document.getElementById("navBoardsTop"),
-      document.getElementById("navBoardsFavorite")
-    ];
-    for (var i = 0; i < lists.length; i++) {
-      var list = lists[i];
-      if (!list) continue;
-      var links = list.getElementsByTagName("a");
-      for (var j = 0; j < links.length; j++) {
-        var link = links[j];
-        var raw = link.getAttribute("href");
-        if (!raw || !isBoardIndexHref(raw)) continue;
-        if (!link.dataset.ssOrigHref) link.dataset.ssOrigHref = raw;
-        var base = raw.split(/[?#]/)[0].replace(/\/$/, "");
-        var suffix = raw.match(/[?#].*$/) || [""];
-        var next = base + "/catalog.html" + suffix[0];
-        if (link.getAttribute("href") !== next) link.setAttribute("href", next);
-        if (newTab) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        } else {
-          link.removeAttribute("target");
-          link.removeAttribute("rel");
-        }
-        link.dataset.ssCatalog = "1";
+    var links = document.querySelectorAll("#navBoardsTop a, #navBoardsFavorite a, #divBoards a.linkBoard");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      var raw = link.dataset.ssOrigHref || link.getAttribute("href");
+      var next = boardCatalogHref(raw);
+      if (!next) continue;
+      if (!link.dataset.ssOrigHref) link.dataset.ssOrigHref = raw;
+      if (link.getAttribute("href") !== next) link.setAttribute("href", next);
+      if (newTab) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
       }
+      link.dataset.ssCatalog = "1";
     }
   }
 
