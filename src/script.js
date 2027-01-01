@@ -144,6 +144,7 @@
     removeSpoilers: false,
     enablePNGstop: false,
     videoThumbnailIcon: false,
+    videoThumbnailIconNoCatalog: false,
     gallery: true,
     enableMediaPlayer: false,
     viewerStyle: "native",
@@ -240,7 +241,11 @@
         },
         { key: "trackHoverPlayback", label: "Track and Restore Hover Media Playback", title: "Remembers hover video/audio position" },
         { key: "enablePNGstop", label: "Prevent animated PNG images from playing (slow)" },
-        { key: "videoThumbnailIcon", label: "Show Video Icon on Thumbnails", title: "Adds a play icon over thumbnails for video files" },
+        {
+          key: "videoThumbnailIcon", label: "Show Video Icon on Thumbnails", title: "Adds a play icon over thumbnails for video files", sub: [
+            { key: "videoThumbnailIconNoCatalog", label: "Disable in Catalog" }
+          ]
+        },
         { key: "gallery", label: "Better Gallery", title: "Replaces the site's gallery with a grid of all media" },
         { head: "Thread" },
         {
@@ -4692,6 +4697,7 @@
     fadeQuickReply: "fade-qr",
     threadHideCloseBtn: "hide-close-btn",
     videoThumbnailIcon: "ss-video-thumbnail-icon",
+    videoThumbnailIconNoCatalog: "ss-no-video-thumbnail-catalog",
     backlinkIcons: "backlink-icon",
     noPinInCatalog: "ss-nopin-catalog",
     smallFont: "ss-small-font",

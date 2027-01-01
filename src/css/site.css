@@ -492,13 +492,13 @@
 
 /* --- Video thumbnail icon --- */
 :root.ss-video-thumbnail-icon a.imgLink[data-filemime^="video/"],
-:root.ss-video-thumbnail-icon a.linkThumb[data-filemime^="video/"] {
+:root.ss-video-thumbnail-icon:not(.ss-no-video-thumbnail-catalog) a.linkThumb[data-filemime^="video/"] {
   position: relative;
   display: inline-block;
 }
 
 :root.ss-video-thumbnail-icon a.imgLink[data-filemime^="video/"]::before,
-:root.ss-video-thumbnail-icon a.linkThumb[data-filemime^="video/"]::before {
+:root.ss-video-thumbnail-icon:not(.ss-no-video-thumbnail-catalog) a.linkThumb[data-filemime^="video/"]::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -515,7 +515,7 @@
 }
 
 :root.ss-video-thumbnail-icon a.imgLink[data-filemime^="video/"]::after,
-:root.ss-video-thumbnail-icon a.linkThumb[data-filemime^="video/"]::after {
+:root.ss-video-thumbnail-icon:not(.ss-no-video-thumbnail-catalog) a.linkThumb[data-filemime^="video/"]::after {
   content: "";
   position: absolute;
   top: 50%;
