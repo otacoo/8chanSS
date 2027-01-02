@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         8chanSS
-// @version      2.9.0
+// @version      2.9.1
 // @namespace    8chanss
 // @description  A userscript to add functionality to 8chan.
 // @author       otacoo
@@ -41,7 +41,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.9.0";
+  var VERSION = "2.9.1";
 
   var pageType = (function () {
     var path = (location.pathname || "").toLowerCase();
@@ -679,7 +679,7 @@
     return pageThreadCache;
   }
 
-  function openQuickReply() {
+  function openQuickReply(keepFocus) {
     var qr;
     try {
       qr = pageWindow().qr;
@@ -691,10 +691,12 @@
       console.error("[8chanSS] showQr failed:", err);
       return false;
     }
-    requestAnimationFrame(function () {
-      var panel = document.getElementById("quick-reply");
-      if (panel && panel.contains(document.activeElement)) document.activeElement.blur();
-    });
+    if (!keepFocus) {
+      requestAnimationFrame(function () {
+        var panel = document.getElementById("quick-reply");
+        if (panel && panel.contains(document.activeElement)) document.activeElement.blur();
+      });
+    }
     return true;
   }
 
@@ -5155,15 +5157,18 @@
 
       if (e.ctrlKey && (e.key === "q" || e.key === "Q")) {
         e.preventDefault();
-        var qr = document.getElementById("quick-reply");
-        if (!qr) return;
-        var hidden = qr.style.display === "none" || qr.style.display === "";
-        qr.style.display = hidden ? "block" : "none";
-        if (hidden) {
+        var qrPanel = document.getElementById("quick-reply");
+        if (!qrPanel) return;
+        if (qrPanel.classList.contains("hidden")) {
+          if (!openQuickReply(true)) qrPanel.classList.remove("hidden");
           setTimeout(function () {
             var area = document.getElementById("qrbody");
             if (area) area.focus();
           }, 50);
+        } else {
+          var qrClose = qrPanel.querySelector(".close-btn");
+          if (qrClose) qrClose.click();
+          if (!qrPanel.classList.contains("hidden")) qrPanel.classList.add("hidden");
         }
         return;
       }

@@ -1,3 +1,8 @@
+### v2.9.1
+*2027-01-02*
+
+- Fix a bug with the **CTRL + Q** shortcut preventing the QR from being toggled manually
+
 ## v2.9.0
 *2027-01-01*
 
